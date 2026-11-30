@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; object-src 'none'">
+  <title>Control de Ventas y Entregas</title>
+  <meta name="description" content="Gestiona prospectos, cotizaciones, personalizaciones y entregas de soluciones digitales para negocios locales.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ventas">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Control de Ventas y Entregas</h1>
+    <div class="top-actions">
+      <button id="btn-data" type="button" class="btn">Datos / Respaldo</button>
+      <button id="btn-new" type="button" class="btn primary">+ Nuevo</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="metrics" class="metrics" aria-label="Métricas"></section>
+
+    <section class="toolbar" aria-label="Filtros">
+      <input id="f-q" type="search" placeholder="Buscar negocio, contacto, nota…" aria-label="Buscar" autocomplete="off">
+      <select id="f-etapa" aria-label="Filtrar por etapa"><option value="">Etapa: todas</option></select>
+      <select id="f-sol" aria-label="Filtrar por solución"><option value="">Solución: todas</option></select>
+      <select id="f-sort" aria-label="Ordenar por">
+        <option value="seguimiento">Orden: fecha</option>
+        <option value="reciente">Orden: reciente</option>
+        <option value="monto">Orden: monto</option>
+        <option value="negocio">Orden: nombre</option>
+      </select>
+      <label class="check"><input id="f-venc" type="checkbox"> Seguimiento hoy / vencido</label>
+      <div class="seg" role="group" aria-label="Vista">
+        <button type="button" data-view="board" aria-pressed="true">Tablero</button>
+        <button type="button" data-view="list" aria-pressed="false">Lista</button>
+      </div>
+    </section>
+    <p id="result-count" class="muted count-line" aria-live="polite"></p>
+
+    <section id="content" aria-live="polite"></section>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><p class="noscript">Esta aplicación necesita JavaScript.</p></noscript>
+
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/messages.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
