@@ -180,7 +180,7 @@
   function openMessage(id) {
     const p = CV.store.get(id);
     if (!p) return;
-    const firma = el('input', { type: 'text', maxlength: '60', placeholder: 'Ej. Patricio – Soluciones Web', autocomplete: 'off' });
+    const firma = el('input', { type: 'text', maxlength: '60', placeholder: 'Ej. Bruno Valdez – Vldz Estudio', autocomplete: 'off' });
     firma.value = CV.store.firma;
     const tpl = select('tpl', CV.ETAPAS, p.etapa);
     const text = el('textarea', { rows: '9', maxlength: '1500', 'aria-label': 'Mensaje' });
